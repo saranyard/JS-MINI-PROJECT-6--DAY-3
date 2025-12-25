@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login System</title>
+</head>
+
+<body>
+    <pre><h2>
+Mini Project 1 : Simple Login System
+Requirements:
+1. User enters username and password via prompt.
+Conditions to check:
+2. If username and password match stored values → Login successful.
+3. If either username or password is incorrect → Invalid credentials!
+Output: Display a login success or failure message in the console</h2></pre>
+
+    <script>
+    const userName=prompt("Enter Name:");
+    const password=prompt("Enter Password:");
+
+    const storedUserName ="saranya";
+    const storedPassword ="sara";
+
+    if(userName===storedUserName && password===storedPassword) 
+{
+    console.log("Login Successful");
+    
+}
+else
+{
+    console.log("Invalid Credentials");
+    
+}
+</script>
+ 
+
+<!-- 
+   <script>
+    const users = [
+        { userName: "saranya", password: "sara" },
+        { userName: "arun", password: "arun" },
+        { userName: "admin", password: "login" },
+        { userName: "abcd", password: "abcd" }
+    ];
+
+    const name = prompt("Enter Name:");
+    const pwd = prompt("Enter Password:");
+
+    let isValid = false;
+
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].userName === name &&
+            users[i].password === pwd) {
+            isValid = true;
+            break; 
+        }
+    }
+
+    if (isValid) {
+        console.log("Login Successful");
+    } else {
+        console.log("Invalid Credentials");
+    }
+</script>
+ -->
+
+</body>
+
+</html>

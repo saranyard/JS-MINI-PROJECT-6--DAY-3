@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mini Project 3 : Number Guessing Game</h1>
+    <p id="rand"></p>
+    <div id="result">
+
+    </div>
+    <br>
+    <label>Enter the Number:</label><br><br>
+    <input type="number" name="num" id="number" placeholder="Enter number from 1 - 10"> <br><br>
+
+    <button onclick="guess()">Guess</button>
+
+    <h2>You have only 5 attempts!</h2>
+
+    <script>
+        const result = document.getElementById("result");
+        const input = document.getElementById("number");
+        const rand = document.getElementById("rand");
+        const randomNumber = Math.floor(Math.random() * 10) + 1; //for the range from 1 to 10
+        rand.innerText = "Random number generated (hidden)";
+        let attemps = 0;
+        let maxattempt = 5;
+        function guess() {
+
+            const userInput = Number(input.value);
+            if (attemps >= maxattempt) {
+                result.innerText = `Game Over! No attempts left. and the random number is ${randomNumber}`;
+                return;
+            }
+
+            if (userInput < 1 || userInput > 10) {
+                result.innerText = "Please enter a number between 1 to 10";
+                clear();
+                return;
+
+
+            }
+            attemps++;
+
+            if (randomNumber === userInput) {
+                result.innerText = "Correct Guess!";
+
+            }
+            else if (userInput > randomNumber) {
+                result.innerText = "Too High!";
+                clear();
+            }
+            else if (userInput < randomNumber) {
+                result.innerText = "Too Low!";
+                clear();
+
+            }
+
+
+
+        }
+        function clear() {
+            input.value = "";
+        }
+    </script>
+</body>
+
+</html>

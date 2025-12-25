@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grading System with Remarks</title>
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        input {
+            width: 30%;
+            padding: 10px 0;
+            margin: 20px;
+        }
+
+        .main {
+            padding: 30px;
+            background-color: palegreen;
+            text-align: center;
+            font-size: 30px;
+            width: 50%;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <pre><h2>Mini Project 5: Grading System with Remarks
+Requirements:
+ Ask the user to input their marks (0-100).
+ Print:
+o A+ for 90-100
+o A for 80-89
+o B for 70-79
+o C for 60-69
+o F for < 60
+ Also print a remark:
+o “Excellent”, “Good”, “Average”, “Poor”, “Fail” accordingly</h2></pre>
+    <div class="main">
+        <label>Enter Mark:</label><br>
+        <input type="number" name="num" id="mark" placeholder="Enter mark between 0 to 100">
+        <div id="output">
+
+        </div>
+        <button onclick="check()">Click for Result</button>
+    </div>
+    <script>
+        const m = document.getElementById("mark");
+        const result = document.getElementById('output');
+        function check() {
+            const mark = Number(m.value);
+
+            if (m.value === "") {
+                result.innerText = "Enter mark to check";
+                return;
+            }
+            if (mark < 0 || mark > 100) {
+                result.innerText = "Enter mark between 0 to 100";
+
+                m.value = "";
+                return;
+            }
+            if (mark >= 90) {
+                result.innerText = "Grade A+ \n Excellent ";
+
+            }
+            else if (mark >= 80) {
+                result.innerText = "Grade A \n  Good";
+            }
+            else if (mark >= 70) {
+                result.innerText = "Grade B \n Average";
+            }
+            else if (mark >= 60) {
+                result.innerText = "Grade C \n Poor";
+            }
+            else {
+                result.innerText = "Grade F \n Fail";
+            }
+
+            m.value = "";
+        }
+    </script>
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Eligibility Checker</title>
+     <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+       
+    </style>
+</head>
+
+<body>
+    <pre><h2>
+        Mini Project 4 : Age Eligibility Checker
+Requirements:
+Input: User enters their age through a prompt.
+Conditions to check:
+If age >= 18 → Eligible to vote.
+If age >= 21 → Can drink alcohol.
+If age >= 25 → Can rent a car.
+If age < 18 → Display "You are not eligible for these activities."
+Output:Display eligibility messages in the console.
+
+
+    </h2></pre>
+
+   <script>
+    // Ask the user for their age
+    const age = Number(prompt("Enter your age:"));
+
+    // Check eligibility
+    if (age < 18) {
+        console.log("You are not eligible for these activities.");
+    } else {
+        if (age >= 18) console.log("Eligible to vote.");
+        if (age >= 21) console.log("Can drink alcohol.");
+        if (age >= 25) console.log("Can rent a car.");
+    }
+</script>
+
+
+
+</body>
+
+</html>

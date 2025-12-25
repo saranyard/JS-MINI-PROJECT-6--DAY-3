@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-Paper-Scissors Game (1 Player vs Computer)</title>
+    <style>
+        .game
+        {
+            width: 30%;
+            padding: 30px;
+            margin: auto;
+            border: 1px solid white ;
+            box-shadow: 2px 2px 3px 6px rgb(18, 18, 17);
+            text-align: center;
+            border-radius: 30px;
+            font-size: 30px;
+            background-color: white;
+        }
+        body
+        {
+            background-color: lightblue;
+        }
+
+    </style>
+</head>
+
+<body>
+    <pre><h2>Mini Project 6: Rock-Paper-Scissors Game (1 Player vs Computer)
+Requirements:
+ Ask player to choose: "rock", "paper", or "scissors".
+ Randomly generate computer choice.
+ Determine who wins or if it's a tie</h2></pre>
+   <div class="game">
+<h2>Choose Any One:</h2>
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+     <div id="result"></div></div>
+    <script>
+        function play(userChoice) {
+            const result = document.getElementById("result")
+            const choise = ["rock", "paper", "scissors"];
+            const random = Math.floor(Math.random() * 3);
+            const computerChoice = choise[random];
+
+            if (userChoice === computerChoice) {
+                result.innerHTML = `You chose: ${userChoice}<br>Computer chose: ${computerChoice}<br>It's a Tie!`;
+            }
+            else if ((userChoice === "rock" && computerChoice === "scissors") ||
+                (userChoice === "paper" && computerChoice === "rock") ||
+                (userChoice === "scissors" && computerChoice === "paper")) {
+                result.innerHTML = `You chose: ${userChoice}<br>Computer chose: ${computerChoice}<br>You Win! 🎉`;
+            }
+            else {
+                result.innerHTML = `You chose: ${userChoice}<br>Computer chose: ${computerChoice}<br>Computer Wins! 🤖`;
+            }
+
+       }
+    </script>
+
+</body>
+
+</html>

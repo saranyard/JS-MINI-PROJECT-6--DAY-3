@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light System</title>
+</head>
+
+<body>
+    <pre><h2>Mini Project 2: Traffic Light System
+Requirements:
+User enters a traffic light color (red, yellow, green) via prompt.
+Conditions to check:
+ "red" → Display "Stop!"
+ "yellow" → Display "Slow down!"
+ "green" → Display "Go!"
+If the input is not one of the three colors → Display "Invalid color!"
+Output: Display the traffic rule based on the entered color</h2></pre>
+
+    <h1>Traffic Light System</h1>
+    <h1 id="output">
+
+    </h1>
+    <script>
+        const output = document.getElementById("output");
+        const c = prompt("Enter Traffic Light Color:");
+
+        const color = c.toLowerCase();
+
+        if (color === "red") {
+            alert("Stop!");
+            output.innerText = "Stop";
+            output.style.color = "red";
+        }
+        else if (color === "yellow") {
+
+            alert("Slow Down!");
+            output.innerText = "Slow Down!";
+            output.style.color = "yellow";
+        }
+        else if (color === "green") {
+            alert("Go!");
+            output.innerText = "Go!";
+            output.style.color = "green";
+        }
+        else {
+            alert("Invalid Color!");
+            output.innerText = "Invalid Color!";
+        }
+
+    </script>
+</body>
+
+</html>
